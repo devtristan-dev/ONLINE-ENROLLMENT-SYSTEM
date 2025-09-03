@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Requirements Needed for Freshmen</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #C70D10 0%, #f5ef45 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .container {
+      width: 100%;
+      max-width: 700px;
+      margin-top: 3rem;
+      border-radius: 24px;
+      padding: 2.5rem 2rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+    }
+    .headline {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.08em;
+      margin-bottom: 2.2rem;
+      text-shadow: 0 4px 24px #ff980088, 0 1px 2px #d53228cc;
+      text-transform: uppercase;
+      text-align: left;
+      width: 100%;
+      text-align: center;
+    }
+    .requirements-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      /* gap: 1.5rem; */
+      margin-bottom: 3.5rem;
+    }
+    .requirement-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      /* background: rgba(255,255,255,0.08); */
+      border-radius: 12px;
+      /* padding: 1rem 1.2rem; */
+      min-height: 50px;
+      /* box-shadow: 0 2px 8px #ff980022; */
+      width: 100%;
+    }
+    .checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      /* background: #d53228; */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 0.5rem;
+      border: 2px solid #fff;
+    }
+    .requirement-label, .checkbox {
+      position: relative;
+      right: 170px;
+    }
+    .checkbox svg {
+      width: 16px;
+      height: 16px;
+      fill: #fff;
+    }
+    .requirement-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      flex: 1;
+      text-shadow: 0 1px 4px #d5322888;
+    }
+    .download-icon {
+      margin-left: 0.5rem;
+      margin-right: 0.5rem;
+      display: flex;
+      align-items: center;
+    }
+    .download-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: #fffde7;
+      opacity: 0.8;
+    }
+    .upload-btn {
+      color: #fff;
+      background: transparent;
+      border: 1px solid #fff;
+      border-radius: 15px;
+      /* padding: 0.5rem 1.1rem; */
+      padding-left: 15px;
+      padding-right: 15px;
+      padding-top: 7px;
+      padding-bottom: 7px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      margin-left: 0.5rem;
+      position: relative;
+      left: 280px;
+    }
+    .upload-btn:hover, .upload-btn:focus {
+      background: #ffe082;
+      color: #d53228;
+    }
+    .filename {
+      color: #fff;
+      font-size: 0.95rem;
+      margin-left: 0.7rem;
+      font-weight: 500;
+      text-shadow: 0 1px 4px #d5322888;
+      max-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .proceed-btn {
+      position: relative;
+      top: 10px;
+      left: 43rem;
+      right: 2.5rem;
+      bottom: 2rem;
+      background: #d53228;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 900;
+      border: none;
+      padding: 1rem 2.5rem;
+      box-shadow: 0 4px 24px #d5322888, 0 1px 8px #ff980055;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.18s, box-shadow 0.18s;
+      outline: none;
+      z-index: 2;
+    }
+    .proceed-btn:hover, .proceed-btn:focus {
+      background: #ff9800;
+      color: #fffde7;
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 8px 32px #d53228cc, 0 2px 16px #ff980088;
+    }
+    .error-message {
+      color: #fff;
+      background: #d53228cc;
+      border-radius: 8px;
+      padding: 0.7rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      position: absolute;
+      right: 2.5rem;
+      bottom: 5.2rem;
+      z-index: 3;
+      box-shadow: 0 2px 8px #d5322888;
+      display: none;
+    }
+    @media (max-width: 800px) {
+      .container {
+        max-width: 98vw;
+        padding: 1.5rem 0.5rem 1.5rem 0.5rem;
+      }
+      .proceed-btn, .error-message {
+        right: 1rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .container {
+        margin-top: 1.2rem;
+        padding: 1rem 0.2rem 1.5rem 0.2rem;
+      }
+      .proceed-btn, .error-message {
+        right: 0.5rem;
+        left: 0.5rem;
+        width: calc(100% - 1rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="headline">REQUIREMENTS NEEDED <br>FOR FRESHMEN</br></div>
+    <form id="requirements-form" autocomplete="off">
+      <div class="requirements-list">
+        <div class="requirement-item" data-req="form137">
+          <span class="checkbox" aria-checked="false"><svg viewBox="0 0 20 20"><polyline points="4 11 8 15 16 6" stroke="#fff" stroke-width="3" width="10px" fill="none"/></svg></span>
+          <span class="requirement-label">Scanned/Photo Copies of PSA</span>
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="display:none" id="upload-form137" />
+            <button type="button" class="upload-btn" data-input="upload-form137">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            </button>
+          <span class="filename" id="filename-form137"></span>
+        </div>
+        <div class="requirement-item" data-req="goodmoral">
+          <span class="checkbox" aria-checked="false"><svg viewBox="0 0 20 20"><polyline points="4 11 8 15 16 6" stroke="#fff" stroke-width="2" fill="none"/></svg></span>
+          <span class="requirement-label">Scanned/Photo Copies of Report Card</span>
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="display:none" id="upload-goodmoral" />
+          <button type="button" class="upload-btn" data-input="upload-form137">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            </button>
+          <span class="filename" id="filename-goodmoral"></span>
+        </div>
+        <div class="requirement-item" data-req="birthcert">
+          <span class="checkbox" aria-checked="false"><svg viewBox="0 0 20 20"><polyline points="4 11 8 15 16 6" stroke="#fff" stroke-width="2" fill="none"/></svg></span>
+          <span class="requirement-label">Scanned/Photo Copies of Good Moral Certificate</span>
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="display:none" id="upload-birthcert" />
+          <button type="button" class="upload-btn" data-input="upload-form137">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            </button>
+          <span class="filename" id="filename-birthcert"></span>
+        </div>
+        <div class="requirement-item" data-req="medcert">
+          <span class="checkbox" aria-checked="false"><svg viewBox="0 0 20 20"><polyline points="4 11 8 15 16 6" stroke="#fff" stroke-width="2" fill="none"/></svg></span>
+          <span class="requirement-label">ID Picture</span>
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="display:none" id="upload-medcert" />
+          <button type="button" class="upload-btn" data-input="upload-form137">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            </button>
+          <span class="filename" id="filename-medcert"></span>
+        </div>
+      </div>
+      <div class="error-message" id="error-message"></div>
+      <button type="button" class="proceed-btn" id="proceed-btn">PROCEED</button>
+    </form>
+  </div>
+  <script>
+    // Handle upload button click to trigger file input
+    document.querySelectorAll('.upload-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const inputId = btn.getAttribute('data-input');
+        document.getElementById(inputId).click();
+      });
+    });
+
+    // Handle file input change, show filename, mark checkbox
+    document.querySelectorAll('input[type="file"]').forEach(input => {
+      input.addEventListener('change', function() {
+        const reqKey = input.id.replace('upload-', '');
+        const filenameSpan = document.getElementById('filename-' + reqKey);
+        const item = input.closest('.requirement-item');
+        const checkbox = item.querySelector('.checkbox');
+        if (input.files.length > 0) {
+          filenameSpan.textContent = input.files[0].name;
+          checkbox.style.background = "#43a047"; // green
+          checkbox.querySelector('svg polyline').setAttribute('stroke', '#fff');
+        } else {
+          filenameSpan.textContent = '';
+          checkbox.style.background = "#d53228";
+          checkbox.querySelector('svg polyline').setAttribute('stroke', '#fff');
+        }
+      });
+    });
+
+    // Proceed button logic
+    document.getElementById('proceed-btn').addEventListener('click', function() {
+      window.location.href = 'page7.html';
+    });
+  </script>
+</body>
+</html>

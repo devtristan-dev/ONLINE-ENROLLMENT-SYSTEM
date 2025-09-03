@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Page 14 - Payment Successful</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #d32f2f, #fbc02d);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .page {
+      width: 600px;
+      padding: 40px;
+      border-radius: 5px;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: bold;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .amount-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 2px solid white;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 20px;
+      background: transparent;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .checkmark {
+      margin-left: 10px;
+      color: limegreen;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .success-text {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .done-btn {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: #b71c1c;
+      border: none;
+      padding: 10px 25px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .done-btn:hover {
+      background: #d32f2f;
+    }
+
+    /* Page 15 */
+    #page15 {
+      display: none;
+      font-size: 26px;
+      font-weight: bold;
+      color: #0f0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 14 -->
+  <div id="page14" class="page">
+    <h1>AMOUNT</h1>
+    <div class="amount-box">
+      <span id="amountValue">0</span>
+      <span class="checkmark">✔</span>
+    </div>
+    <div class="success-text">PAYMENT SUCCESSFUL</div>
+    <button class="done-btn" id="doneBtn">DONE</button>
+  </div>
+
+  <!-- Page 15 -->
+  <div id="page15" style="display:none;">
+    <div style="font-size:26px;font-weight:bold;color:#0f0;">
+      🎉 Welcome to Page 15 (Next Step)
+    </div>
+    <button id="downloadBtn" style="margin-top:30px;padding:12px 30px;font-size:18px;font-weight:bold;cursor:pointer;">
+      DOWNLOAD RECEIPT & COR
+    </button>
+  </div>
+
+  <script>
+  // Set amount dynamically (carry from previous page)
+  const savedAmount = localStorage.getItem("paymentAmount") || "500";
+  document.getElementById("amountValue").textContent = savedAmount;
+
+  // Redirect to page 15.html when DONE button is clicked
+  document.getElementById("doneBtn").onclick = function() {
+    window.location.href = "page 15.html";
+  };
+  </script>
+</body>
+</html>

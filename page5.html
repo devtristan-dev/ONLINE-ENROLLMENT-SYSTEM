@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choose</title>
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            /* Gradient background: orange to yellow */
+            background: linear-gradient(135deg, #C70D10 0%, #B7B339 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        .choose-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 580px;
+            padding: 2.5rem 1.5rem;
+            /* background: rgba(255,255,255,0.02); */
+            border-radius: 24px;
+            /* box-shadow: 0 8px 32px #ff980044; */
+
+        }
+        .choose-title {
+            font-family: "Roboto";
+            font-size: 2.7rem;
+            font-weight: 650;
+            color: #fff;
+            letter-spacing: 0.12em;
+            margin-bottom: 2.5rem;
+            text-shadow: 0 4px 24px #ff980088, 0 1px 2px #d53228cc;
+            text-align: center;
+            position: relative;
+            bottom: 55px;
+            letter-spacing: 1.5px;
+        }
+        .button-group {
+            display: flex;
+            flex-direction: row;
+            gap: 2.5rem;
+            width: 100%;
+            height: 100%;
+            justify-content: center;
+        }
+        .student-btn {
+            flex: 1 1 0;
+            /* min-width: 180px;
+            max-width: 300px; */
+            width: 350px !important;
+            min-height: 170px;
+            max-height: 499px;
+            padding: 1.2rem 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(90deg, #C70D10 56%, #C70D10 56%);
+            border: none;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 #B7B33988, 0 2px 16px 0 #B7B33944;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.18s, box-shadow 0.18s;
+            outline: none;
+            text-transform: uppercase;
+        }
+        .student-btn:hover, .student-btn:focus {
+            background: linear-gradient(90deg, #ff9800 0%, #d53228 100%);
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 8px 32px #d53228cc, 0 2px 16px #ff980088;
+        }
+        @media (max-width: 600px) {
+            .choose-container {
+                max-width: 98vw;
+                padding: 1.5rem 0.5rem;
+            }
+            .button-group {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .student-btn {
+                width: 100%;
+                min-width: 0;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="choose-container">
+        <div class="choose-title">CHOOSE</div>
+        <div class="button-group">
+            <button id="freshmen-button" class="student-btn">Freshmen</button>
+            <button id="transferee-button" class="student-btn">Transferee</button>
+        </div>
+    </div>
+    <script>
+        document.getElementById('freshmen-button').addEventListener('click', function() {
+            window.location.href = 'page6.html'; // Redirect to Page 6 for Freshmen
+        });
+
+        document.getElementById('transferee-button').addEventListener('click', function() {
+            window.location.href = 'page6.html'; // Redirect to Page 6 for Transferee
+        });
+    </script>
+</body>
+</html>

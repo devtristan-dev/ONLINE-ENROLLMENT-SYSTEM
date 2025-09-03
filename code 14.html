@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verification Page</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #d32f2f, #f57c00, #fbc02d);
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .timer {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .code-inputs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .code-inputs input {
+      width: 50px;
+      height: 50px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      border: 2px solid white;
+      border-radius: 5px;
+      background: transparent;
+      color: white;
+      outline: none;
+    }
+
+    .resend {
+      font-weight: bold;
+      color: rgba(255, 255, 255, 0.5);
+      margin: 15px 0;
+    }
+
+    .ok-btn {
+      margin-top: 20px;
+      background: #d32f2f;
+      border: none;
+      border-radius: 30px;
+      padding: 15px 60px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .ok-btn:hover {
+      background: #b71c1c;
+    }
+
+    /* Page 14 (hidden initially) */
+    #page14 {
+      display: none;
+      text-align: center;
+    }
+
+    #page14 h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 13: Verification -->
+  <div id="page13" class="container">
+    <div class="timer" id="timer">60 SEC</div>
+
+    <div class="code-inputs">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+    </div>
+
+    <div class="resend" id="resend">RESEND</div>
+
+    <button id="okBtn" class="ok-btn">OK</button>
+  </div>
+
+  <!-- Page 14: Payment Success -->
+  <div id="page14" class="container">
+    <h1>PAYMENT SUCCESSFUL ✅</h1>
+    <button class="ok-btn" onclick="alert('Proceeding to next step...')">DONE</button>
+  </div>
+
+  <script>
+    // Countdown timer
+    let timeLeft = 60;
+    const timerEl = document.getElementById("timer");
+    const resendEl = document.getElementById("resend");
+
+    const countdown = setInterval(() => {
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        timerEl.textContent = "0 SEC";
+        resendEl.style.color = "white";
+        resendEl.style.cursor = "pointer";
+        resendEl.onclick = () => {
+          alert("Code resent!");
+          timeLeft = 60;
+          resendEl.style.color = "rgba(255,255,255,0.5)";
+          resendEl.onclick = null;
+          startTimer();
+        };
+      } else {
+        timerEl.textContent = timeLeft + " SEC";
+      }
+      timeLeft--;
+    }, 1000);
+
+    function startTimer() {
+      const countdown2 = setInterval(() => {
+        if (timeLeft <= 0) {
+          clearInterval(countdown2);
+          timerEl.textContent = "0 SEC";
+          resendEl.style.color = "white";
+          resendEl.style.cursor = "pointer";
+          resendEl.onclick = () => {
+            alert("Code resent!");
+            timeLeft = 60;
+            resendEl.style.color = "rgba(255,255,255,0.5)";
+            resendEl.onclick = null;
+            startTimer();
+          };
+        } else {
+          timerEl.textContent = timeLeft + " SEC";
+        }
+        timeLeft--;
+      }, 1000);
+    }
+
+    // Go to Page 14
+    function goToPage14() {
+      document.getElementById("page13").style.display = "none";
+      document.getElementById("page14").style.display = "block";
+    }
+
+    // Auto focus next input
+    const inputs = document.querySelectorAll(".code-inputs input");
+    inputs.forEach((input, idx) => {
+      input.addEventListener("input", () => {
+        if (input.value && idx < inputs.length - 1) {
+          inputs[idx + 1].focus();
+        }
+      })
+    });
+
+    document.getElementById("okBtn").onclick = function() {
+      // Optional: Save payment amount for use in page 14
+      // localStorage.setItem("paymentAmount", "500"); // Set dynamically as needed
+
+      window.location.href = "page 14.html";
+    };
+  </script>
+</body>
+</html>

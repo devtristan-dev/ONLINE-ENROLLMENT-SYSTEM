@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enrollment Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #b22222, #daa520);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    } 
+
+    .form-container {
+
+      padding: 25px 40px;
+      width: 700px;
+      color: white;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px 30px;
+    }
+
+    label {
+      font-size: 14px;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+   input {
+      width: 100%;
+      padding: 5px;
+      border: 1.5px solid #fff;
+      border-radius: 3px;
+      outline:none;
+      background: transparent;
+      color: #fff;
+      font-size: 16px;
+    }
+    
+    .birthdate input::placeholder {
+      color: #fff;      /* Gold/Yellow, change as needed */
+      opacity: 1.5;          /* Make sure it's fully visible */  /* Optional: make it bold */
+    }
+
+    .birthdate {
+      display: flex;
+      gap: 10px;
+    }
+
+    .birthdate input {
+      width: 40px;
+      text-align: center;
+    }
+
+    .button-container {
+      text-align: center;
+      margin-top: 0.5px;
+      margin-left: 580px;
+    }
+
+    button {
+      background-color: #c70d10;
+      border: none;
+      color: white;
+      padding: 10px 25px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #e67e22;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>BACHELOR OF SCIENCE IN INFORMATION TECHNOLOGY</h2>
+    <div class="form-grid">
+      <!-- Left side -->
+      <div>
+        <label>First Name</label>
+        <input type="text">
+
+        <label>Last Name</label>
+        <input type="text">
+
+        <label>Middle initial</label>
+        <input type="text">
+
+        <label>Mobile no.</label>
+        <input type="text">
+
+        <label>Birthdate</label>
+        <div class="birthdate">
+          <input type="text" placeholder="DD">
+          <input type="text" placeholder="MM">
+          <input type="text" placeholder="YY">
+        </div>
+
+        <label>Place birth</label>
+        <input type="text">
+
+        <label>Gender</label>
+        <input type="text">
+
+        <label>Citizenship</label>
+        <input type="text">
+
+        <label>Religion</label>
+        <input type="text">
+      </div>
+
+      <!-- Right side -->
+      <div>
+        <label>Parent/guardian:</label>
+        <input type="text">
+
+        <label>Occupation</label>
+        <input type="text">
+
+        <label>Number</label>
+        <input type="text">
+
+        <label>Address</label>
+        <input type="text">
+      </div>
+    </div>
+
+    <div class="button-container">
+      <button class="proceed-btn" id="proceed-btn">PROCEED</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('proceed-btn').addEventListener('click', function() {
+    window.location.href = 'Page 9.html';
+  });
+  </script>
+</body>
+</html>

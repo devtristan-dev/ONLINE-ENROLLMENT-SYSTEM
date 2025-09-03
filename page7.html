@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Page 7 - Choose Program</title>
+  <!-- Add Google Fonts import for Roboto Condensed -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #d32f2f, #f57c00, #fbc02d);
+      color: white;
+    }
+
+    .page {
+      width: 700px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    .programs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      justify-items: center;
+    }
+
+    .program {
+      background-color: #d32f2f;
+      width: 300px;
+      height: 150px;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .program:hover {
+      transform: scale(1.05);
+    }
+
+    /* Update font for program names */
+    .program-name {
+  font-family: 'Roboto Condensed', Arial, sans-serif;
+  font-size: 60px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+    .enrolled {
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      color: rgba(255, 255, 255, 0.5); /* #FFFFFF 50% opacity */
+      margin-top: 5px;
+    }
+
+    /* Style only the enrolled count number */
+    .enrolled-count {
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      color: rgba(255,255,255,0.5); /* #FFFFFF 50% opacity */
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>ONLINE ENROLLMENT</h1>
+    <h2>CHOOSE YOUR PROGRAM</h2>
+
+    <div class="programs">
+      <div class="program" onclick="enroll('BSIT')">
+<span class="program-name">BSIT</span>
+        <div class="enrolled">ENROLLED <span id="bsit-count" class="enrolled-count">0</span>/100</div>
+      </div>
+      <div class="program" onclick="enroll('BSCS')">
+       <span class="program-name">BSCS</span>
+        <div class="enrolled">ENROLLED <span id="bscs-count" class="enrolled-count">0</span>/100</div>
+      </div>
+      <div class="program" onclick="enroll('BEED')">
+<span class="program-name">BEEd</span>
+        <div class="enrolled">ENROLLED <span id="beed-count" class="enrolled-count">0</span>/100</div>
+      </div>
+      <div class="program" onclick="enroll('BSHM')">
+        <span class="program-name">BSHM</span>
+        <div class="enrolled">ENROLLED <span id="bshm-count" class="enrolled-count">0</span>/100</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Load counts from localStorage (to persist)
+    let counts = {
+      BSIT: parseInt(localStorage.getItem("BSIT")) || 0,
+      BSCS: parseInt(localStorage.getItem("BSCS")) || 0,
+      BEED: parseInt(localStorage.getItem("BEED")) || 0,
+      BSHM: parseInt(localStorage.getItem("BSHM")) || 0,
+    };
+
+    // Update UI with saved counts
+    document.getElementById("bsit-count").innerText = counts.BSIT;
+    document.getElementById("bscs-count").innerText = counts.BSCS;
+    document.getElementById("beed-count").innerText = counts.BEED;
+    document.getElementById("bshm-count").innerText = counts.BSHM;
+
+    function enroll(program) {
+      if (counts[program] < 100) {
+        counts[program]++;
+        localStorage.setItem(program, counts[program]);
+        document.getElementById(program.toLowerCase() + "-count").innerText = counts[program];
+
+        // Redirect only if BSIT is chosen
+        if (program === "BSIT") {
+          window.location.href = "Page 8.html";
+        }
+      } else {
+        alert(program + " is already full!");
+      }
+    }
+  </script>
+</body>
+</html>
